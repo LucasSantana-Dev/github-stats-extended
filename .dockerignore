@@ -1,0 +1,15 @@
+# node_modules is reinstalled inside the image; copying the host tree in would
+# both bloat the context and break pnpm's symlink layout.
+node_modules
+**/node_modules
+.git
+.github
+.vercel
+**/build
+**/dist
+**/coverage
+docs
+*.md
+.env
+.env.*
+.npmrc
