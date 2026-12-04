@@ -47,6 +47,9 @@ jobs:
       - name: Run tests
         run: pnpm run test
 
+      - name: Run benchmarks
+        run: pnpm --filter ./apps/backend/ run bench
+
   frontend-test-e2e:
     name: Frontend E2E test
 
@@ -83,6 +86,10 @@ jobs:
     permissions:
       contents: read
 
+    # Compares the cards we render here against the preview deployment,
+    # which is still on the last commit merged on master.
+    # So any PR that changes card output turns this red until the preview catches up.
+    # Worth a look, just not always a bug.
     continue-on-error: true
 
     steps:
@@ -97,6 +104,14 @@ jobs:
 
       - name: Run backend end-to-end tests
         run: pnpm --filter ./apps/backend/ run test:e2e
+
+  docker:
+    permissions:
+      contents: read
+
+    uses: ./.github/workflows/docker.yml
+    with:
+      push: false
 
   code-checks:
     name: Code checks
@@ -121,6 +136,12 @@ jobs:
 
       - name: Lint (knip)
         run: pnpm run lint:knip
+
+      - name: Lint (deduped deps)
+        run: pnpm run lint:deps
+
+      - name: Lint (generated GraphQL types)
+        run: pnpm --filter ./packages/core/ run check-graphql-types
 
       - name: Typecheck
         run: pnpm run typecheck

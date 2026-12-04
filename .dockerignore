@@ -8,8 +8,11 @@ node_modules
 **/build
 **/dist
 **/coverage
+**/tests
+**/.turbo
 docs
 *.md
 .env
 .env.*
+**/.env
 .npmrc

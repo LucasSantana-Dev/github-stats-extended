@@ -25,7 +25,10 @@ async function makeRequests(urls, poolSize) {
       if (idx >= urls.length) {
         break;
       }
-      const url = "https://" + process.env.VERCEL_BRANCH_URL + urls[idx];
+      const url =
+        "https://" +
+        (process.env.REPEAT_BASE_URL || process.env.VERCEL_BRANCH_URL) +
+        urls[idx];
       try {
         if (idx % 10 === 0) {
           console.log(`Processing request ${idx + 1} out of ${urls.length}`);
@@ -66,6 +69,6 @@ export async function repeatRecentRequests() {
   if (urls.length === 0) {
     console.log("No recent requests found.");
   } else {
-    await makeRequests(urls, 3);
+    await makeRequests(urls, 4);
   }
 }
